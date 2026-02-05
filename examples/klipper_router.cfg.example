@@ -1,0 +1,40 @@
+# Klipper Router Configuration
+#
+# Each [klippy <name>] section defines a Klipper instance to connect to.
+# The router connects to all instances and registers global methods.
+#
+# Options:
+#   sock: Path to Klipper's Unix socket (required)
+#   on_connect: GCode to execute when the printer becomes ready (optional)
+
+[klippy main]
+sock: /tmp/klippy_uds
+on_connect: M118 Router connected
+
+[klippy afc]
+sock: /tmp/klippy_afc_uds
+on_connect: M118 Router connected to main printer
+
+# Global methods registered on all Klipper instances:
+#
+# router/gcode_script
+#   Send GCode to another printer
+#   Params: target (printer name), script (gcode to run)
+#
+# router/on_event
+#   Register event callback
+#   Params: event (event name), gcode (gcode to run on event)
+#   Optional: callback_target (printer to run gcode on, defaults to caller)
+#             callback_type ("gcode" or "webhook")
+#
+# router/trigger_event
+#   Trigger a registered event
+#   Params: event (event name)
+#   Optional: context (dict of {key: value} for template substitution)
+#
+# router/list_printers
+#   List all connected printers and their status
+#
+# router/get_status
+#   Query status from another printer
+#   Params: target (printer name), objects (dict of objects to query)
